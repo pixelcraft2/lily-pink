@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>CodePen HTML</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pink Lily — Hayatımın En Güzel Çiçeği</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #080308;
+      --bg-plum: #160814;
+      --pink-neon: #ff85b3;
+      --pink-soft: #ffc2da;
+      --pink-glow: rgba(255, 133, 179, 0.55);
+      --glass-bg: rgba(22, 9, 20, 0.45);
+      --glass-border: rgba(255, 182, 212, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: #ffeaf2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      selection-background-color: rgba(255, 133, 179, 0.35);
+    }
+
+    body.dream-mode {
+      --bg-void: #0d0410;
+      --pink-neon: #ff9ec4;
+      --pink-glow: rgba(255, 165, 205, 0.78);
+    }
+
+    .font-playfair {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-sans-clean {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Parlak Pink Lily Başlık Stili */
+    .title-pink-lily {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 500;
+      background: linear-gradient(180deg, #fff5f9 0%, #ffb7d5 48%, #e86a9c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 133, 179, 0.45));
+      letter-spacing: -0.02em;
+      line-height: 0.92;
+    }
+
+    /* Yörünge çizgisi animasyonu */
+    .orbit-stroke {
+      stroke-dasharray: 620;
+      stroke-dashoffset: 0;
+      animation: orbitPulse 6s ease-in-out infinite;
+    }
+
+    @keyframes orbitPulse {
+      0%, 100% { opacity: 0.65; filter: drop-shadow(0 0 4px rgba(255, 160, 200, 0.6)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255, 160, 200, 0.95)); }
+    }
+
+    /* Navigasyon aktif oval çerçeve */
+    .nav-pill {
+      position: relative;
+      padding: 0.35rem 1.15rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(255, 224, 236, 0.78);
+      cursor: pointer;
+    }
+
+    .nav-pill:hover {
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 133, 179, 0.8);
+    }
+
+    .nav-pill.active {
+      color: #ffffff;
+      border-color: rgba(255, 166, 203, 0.75);
+      background: radial-gradient(ellipse at center, rgba(255, 133, 179, 0.16) 0%, rgba(255, 133, 179, 0.03) 100%);
+      box-shadow: 0 0 16px rgba(255, 133, 179, 0.35), inset 0 0 10px rgba(255, 133, 179, 0.2);
+    }
+
+    /* Glassmorphism kartlar */
+    .romantic-glass {
+      background: linear-gradient(145deg, rgba(28, 11, 24, 0.56) 0%, rgba(14, 5, 12, 0.68) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 180, 210, 0.34);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 133, 179, 0.08);
+    }
+
+    .romantic-glass-hover {
+      transition: all 0.35s ease;
+    }
+    .romantic-glass-hover:hover {
+      border-color: rgba(255, 180, 210, 0.72);
+      box-shadow: 0 10px 36px rgba(255, 105, 165, 0.25), inset 0 0 22px rgba(255, 133, 179, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Ana Buton: iyi ki varsın */
+    .btn-glow-pill {
+      background: radial-gradient(ellipse at center, rgba(255, 133, 179, 0.18) 0%, rgba(20, 7, 17, 0.65) 100%);
+      border: 1px solid rgba(255, 178, 210, 0.68);
+      box-shadow: 0 0 20px rgba(255, 133, 179, 0.3), inset 0 0 12px rgba(255, 133, 179, 0.18);
+      backdrop-filter: blur(8px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-glow-pill:hover {
+      border-color: #ffd1e3;
+      background: radial-gradient(ellipse at center, rgba(255, 133, 179, 0.34) 0%, rgba(35, 11, 29, 0.78) 100%);
+      box-shadow: 0 0 28px rgba(255, 133, 179, 0.6), inset 0 0 16px rgba(255, 178, 210, 0.35);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn-glow-pill:active {
+      transform: scale(0.98);
+    }
+
+    /* Süzülme ve Kelebek Kanat Animasyonları */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.6deg); }
+    }
+
+    @keyframes butterflyFlutter {
+      0%, 100% { transform: scaleX(1) rotate(-6deg) translateY(0px); }
+      25% { transform: scaleX(0.72) rotate(-2deg) translateY(-4px); }
+      50% { transform: scaleX(0.95) rotate(-8deg) translateY(-7px); }
+      75% { transform: scaleX(0.68) rotate(-3deg) translateY(-3px); }
+    }
+
+    @keyframes crystalPulse {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(255, 150, 195, 0.65)); transform: translateY(0); }
+      50% { filter: drop-shadow(0 0 24px rgba(255, 195, 222, 0.95)); transform: translateY(-4px); }
+    }
+
+    @keyframes heartbeatBurst {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.22); }
+      45% { transform: scale(0.96); }
+      70% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-float-lily {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .animate-butterfly {
+      transform-origin: bottom left;
+      animation: butterflyFlutter 2.4s ease-in-out infinite;
+    }
+
+    .animate-butterfly:hover {
+      animation-duration: 0.75s;
+    }
+
+    .crystal-heart-wrap {
+      animation: crystalPulse 4.5s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .crystal-heart-wrap.beating {
+      animation: heartbeatBurst 0.65s ease-in-out;
+    }
+
+    /* Zarf animasyonu (Mesajım sekmesi için) */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Özel Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0409;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 133, 179, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 133, 179, 0.65);
+    }
+
+    /* Arka plan mor sis bulutları */
+    .nebula-cloud {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between selection:bg-pink-400/30 selection:text-white">
+
+  <!-- Arka Plan Atmosfer Katmanları -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" style="background: radial-gradient(circle at 55% 42%, #240c1f 0%, #11050f 48%, #060206 100%);">
+    <!-- Sol ve sağ koyu mor-gül bulut dokuları -->
+    <div class="nebula-cloud w-[46vw] h-[46vw] -left-24 top-[28%]" style="background: radial-gradient(circle, rgba(145, 58, 102, 0.42) 0%, rgba(45, 15, 35, 0) 72%);"></div>
+    <div class="nebula-cloud w-[52vw] h-[52vw] -right-28 top-[8%]" style="background: radial-gradient(circle, rgba(162, 68, 115, 0.38) 0%, rgba(40, 12, 30, 0) 72%);"></div>
+    <div class="nebula-cloud w-[60vw] h-[28vh] left-[20%] bottom-[16%]" style="background: radial-gradient(ellipse, rgba(212, 88, 142, 0.25) 0%, transparent 75%);"></div>
+  </div>
+
+  <!-- Yıldızlar, Uçuşan Yapraklar, Su Dalgaları ve Parıltı Efektleri için Tam Ekran Canvas -->
+  <canvas id="magicCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+  <!-- Ön Plan Bulanık Pembe Zambak Yaprağı Çerçeveleri (Görselin alt köşelerindeki derinlik hissi) -->
+  <div class="fixed -bottom-10 -left-12 w-56 h-56 md:w-80 md:h-80 pointer-events-none z-[4] opacity-75 blur-[3px] select-none" aria-hidden="true">
+    <svg viewBox="0 0 240 240" class="w-full h-full">
+      <defs>
+        <radialGradient id="fgPetalLeft" cx="30%" cy="70%" r="75%">
+          <stop offset="0%" stop-color="#ff9ec6" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#b83b72" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#2b091a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M10,235 C15,140 70,75 165,65 C155,145 110,210 10,235 Z" fill="url(#fgPetalLeft)"/>
+      <path d="M40,240 C85,175 155,140 225,155 C180,210 120,238 40,240 Z" fill="url(#fgPetalLeft)" opacity="0.7"/>
+    </svg>
+  </div>
+  <div class="fixed -bottom-10 -right-12 w-60 h-60 md:w-88 md:h-88 pointer-events-none z-[4] opacity-80 blur-[2.5px] select-none" aria-hidden="true">
+    <svg viewBox="0 0 260 260" class="w-full h-full">
+      <defs>
+        <radialGradient id="fgPetalRight" cx="70%" cy="70%" r="75%">
+          <stop offset="0%" stop-color="#ffb0d2" stop-opacity="0.9"/>
+          <stop offset="55%" stop-color="#a83266" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#240715" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M250,250 C245,145 180,70 75,55 C90,145 140,220 250,250 Z" fill="url(#fgPetalRight)"/>
+      <path d="M210,255 C160,185 95,150 25,170 C75,220 135,250 210,255 Z" fill="url(#fgPetalRight)" opacity="0.75"/>
+    </svg>
+  </div>
+
+  <!-- ÜST NAVİGASYON BARI (HEADER) -->
+  <header class="relative z-30 w-full border-b border-pink-200/20 bg-gradient-to-b from-[#0a0409]/85 to-transparent backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      
+      <!-- Sol Logo ve Dikey Ayırıcı -->
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <button onclick="switchSection('home')" class="flex items-center gap-2.5 group focus:outline-none">
+          <!-- Mini Pembe Zambak SVG İkonu -->
+          <div class="w-8 h-8 sm:w-9 sm:h-9 relative flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
+            <svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_0_8px_rgba(255,133,179,0.75)]">
+              <defs>
+                <linearGradient id="miniLilyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffd6e7"/>
+                  <stop offset="55%" stop-color="#ff7eb3"/>
+                  <stop offset="100%" stop-color="#9e2458"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 6 C38 18, 41 26, 32 34 C23 26, 26 18, 32 6 Z" fill="url(#miniLilyGrad)"/>
+              <path d="M32 34 C42 25, 52 24, 58 31 C49 38, 40 39, 32 34 Z" fill="url(#miniLilyGrad)"/>
+              <path d="M32 34 C22 25, 12 24, 6 31 C15 38, 24 39, 32 34 Z" fill="url(#miniLilyGrad)"/>
+              <path d="M32 34 C40 41, 46 50, 42 58 C34 52, 31 43, 32 34 Z" fill="url(#miniLilyGrad)"/>
+              <path d="M32 34 C24 41, 18 50, 22 58 C30 52, 33 43, 32 34 Z" fill="url(#miniLilyGrad)"/>
+              <circle cx="32" cy="34" r="2.2" fill="#fff5b8"/>
+            </svg>
+          </div>
+          <span class="font-playfair italic text-lg sm:text-xl tracking-wide text-pink-100 group-hover:text-white transition-colors">
+            Pink Lily
+          </span>
+        </button>
+        <!-- İnce Dikey Çizgi -->
+        <span class="hidden sm:inline-block h-6 w-[1px] bg-pink-200/30"></span>
+      </div>
+
+      <!-- Orta Menü Öğeleri -->
+      <nav aria-label="Ana Menü" class="hidden md:flex items-center gap-2 lg:gap-5">
+        <button data-nav="home" onclick="switchSection('home')" class="nav-pill active">ana sayfa</button>
+        <button data-nav="about" onclick="switchSection('about')" class="nav-pill">hakkında</button>
+        <button data-nav="message" onclick="switchSection('message')" class="nav-pill">mesajım</button>
+        <button data-nav="gallery" onclick="switchSection('gallery')" class="nav-pill">galeri</button>
+        <button data-nav="eternal" onclick="switchSection('eternal')" class="nav-pill">sonsuz sevgi</button>
+      </nav>
+
+      <!-- Sağ İnteraktif İkonlar (Hilal Ay & 4 Köşeli Yıldız Parıltısı & Müzik) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Ambiyans Müzik Kutusu Butonu -->
+        <button id="musicToggleBtn" onclick="toggleMusicBox()" title="Romantik Melodiyi Aç / Kapat"
+          class="p-2.5 rounded-full text-pink-200/75 hover:text-white hover:bg-pink-400/15 transition-all relative group" aria-label="Romantik Melodi">
+          <svg id="musicIconOff" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+            <line x1="2" y1="2" x2="22" y2="22" stroke="#ff85b3" stroke-width="1.6"/>
+          </svg>
+          <svg id="musicIconOn" class="w-5 h-5 hidden text-pink-300 drop-shadow-[0_0_8px_rgba(255,133,179,0.9)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" fill="rgba(255,133,179,0.3)"/>
+            <circle cx="18" cy="16" r="3" fill="rgba(255,133,179,0.3)"/>
+          </svg>
+        </button>
+
+        <!-- Hilal Ay İkonu (Gece / Rüya Ambiyansı Modu) -->
+        <button id="moonModeBtn" onclick="toggleDreamMode()" title="Gece / Rüya Parıltısı Modu"
+          class="p-2.5 rounded-full text-pink-200 hover:text-white hover:bg-pink-400/15 transition-all" aria-label="Gece Ambiyansı">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 drop-shadow-[0_0_8px_rgba(255,180,215,0.65)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            <path d="M17.5 5.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4z" fill="#ffe3ef"/>
+          </svg>
+        </button>
+
+        <!-- Dört Köşeli Yıldız Parıltı İkonu (Yaprak & Işıltı Yağmuru) -->
+        <button id="sparkleRainBtn" onclick="triggerPetalShower()" title="Pembe Yaprak & Işıltı Yağmuru Başlat"
+          class="p-2.5 rounded-full text-pink-100 hover:text-white hover:bg-pink-400/15 transition-all active:scale-90" aria-label="Işıltı Yağmuru">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 drop-shadow-[0_0_10px_rgba(255,190,220,0.85)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1.5C12.4 7.8 16.2 11.6 22.5 12C16.2 12.4 12.4 16.2 12 22.5C11.6 16.2 7.8 12.4 1.5 12C7.8 11.6 11.6 7.8 12 1.5Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobil Navigasyon Çubuğu -->
+    <div class="flex md:hidden items-center justify-start sm:justify-center gap-1.5 px-3 pb-2.5 overflow-x-auto no-scrollbar">
+      <button data-nav="home" onclick="switchSection('home')" class="nav-pill active text-sm whitespace-nowrap px-3 py-1">ana sayfa</button>
+      <button data-nav="about" onclick="switchSection('about')" class="nav-pill text-sm whitespace-nowrap px-3 py-1">hakkında</button>
+      <button data-nav="message" onclick="switchSection('message')" class="nav-pill text-sm whitespace-nowrap px-3 py-1">mesajım</button>
+      <button data-nav="gallery" onclick="switchSection('gallery')" class="nav-pill text-sm whitespace-nowrap px-3 py-1">galeri</button>
+      <button data-nav="eternal" onclick="switchSection('eternal')" class="nav-pill text-sm whitespace-nowrap px-3 py-1">sonsuz sevgi</button>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="relative z-10 flex-1 flex flex-col justify-between max-w-7xl w-full mx-auto px-4 sm:px-8 pt-4 pb-6">
+
+    <!-- ==================== 1. BÖLÜM: ANA SAYFA (GÖRSELİN BİREBİR SAHNESİ) ==================== -->
+    <section id="section-home" class="page-section flex-1 flex flex-col justify-between min-h-[calc(100vh-7.5rem)]">
+      
+      <!-- Üst ve Orta Sahne Gridi -->
+      <div class="relative flex-1 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 py-2">
+        
+        <!-- SOL KOLON: Tipografi, Kurdele, Şiirsel Metin, 'iyi ki varsın' Butonu ve Su Üstü Kristal Kalp -->
+        <div class="lg:col-span-5 flex flex-col items-center text-center z-20 pt-2 lg:pt-0">
+          
+          <!-- 'Pink Lily' Başlığı ve Etrafındaki Parlak Yörünge & 4 Köşeli Yıldızlar -->
+          <div class="relative inline-block px-6 py-3 select-none">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none overflow-visible" viewBox="0 0 360 220" fill="none">
+              <defs>
+                <linearGradient id="orbitGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffd1e6" stop-opacity="0.9"/>
+                  <stop offset="50%" stop-color="#ff85b3" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#ffe6f1" stop-opacity="0.95"/>
+                </linearGradient>
+              </defs>
+              <!-- Üst Yörünge Halkası -->
+              <path class="orbit-stroke" d="M 48 68 C 20 22, 145 -8, 265 18 C 345 36, 342 104, 240 112" stroke="url(#orbitGradTop)" stroke-width="1.15" stroke-linecap="round"/>
+              <!-- Alt Yörünge Halkası -->
+              <path class="orbit-stroke" d="M 140 116 C 35 128, 12 184, 92 204 C 165 222, 260 198, 286 168" stroke="url(#orbitGradTop)" stroke-width="1.15" stroke-linecap="round"/>
+              <!-- Üst Sağ Parlak 4-Köşeli Yıldız -->
+              <path d="M220 -2 C220.6 7, 224 10.4 233 11 C224 11.6 220.6 15 220 24 C219.4 15 216 11.6 207 11 C216 10.4 219.4 7 220 -2 Z" fill="#fff0f7"/>
+              <!-- Sol Alt Parlak 4-Köşeli Yıldız -->
+              <path d="M36 164 C36.5 171, 39 173.5 46 174 C39 174.5 36.5 177 36 184 C35.5 177 33 174.5 26 174 C33 173.5 35.5 171 36 164 Z" fill="#ffd6e9"/>
+              <!-- Orta Sağ Küçük Yıldız -->
+              <path d="M132 197 C132.4 202, 134 203.6 139 204 C134 204.4 132.4 206 132 211 C131.6 206 130 204.4 125 204 C130 203.6 131.6 202 132 197 Z" fill="#ffe6f2"/>
+            </svg>
+
+            <h1 class="title-pink-lily text-6xl sm:text-7xl xl:text-[5.4rem] tracking-tight">
+              <span class="block">Pink</span>
+              <span class="block -mt-1 sm:-mt-2">Lily</span>
+            </h1>
+          </div>
+
+          <!-- Alt Başlık -->
+          <p class="mt-2 text-xl sm:text-2xl italic font-normal text-pink-100/95 tracking-wide drop-shadow-[0_2px_10px_rgba(255,133,179,0.3)]">
+            hayatımın en güzel çiçeği
+          </p>
+
+          <!-- İnce Yatay Çizgi Ortasında Zarif Pembe Fiyonk (Kurdele) -->
+          <div class="w-64 sm:w-72 flex items-center justify-center gap-3 my-3.5">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-pink-200/45 to-pink-200/70"></span>
+            <svg class="w-7 h-5 text-pink-300 drop-shadow-[0_0_8px_rgba(255,133,179,0.75)]" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11 C13 4, 4 3, 5 10 C6 15, 13 13, 18 11 Z"/>
+              <path d="M18 11 C23 4, 32 3, 31 10 C30 15, 23 13, 18 11 Z"/>
+              <path d="M18 11 L12 21"/>
+              <path d="M18 11 L24 21"/>
+              <circle cx="18" cy="11" r="1.6" fill="currentColor"/>
+            </svg>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-pink-200/45 to-pink-200/70"></span>
+          </div>
+
+          <!-- Üç Satırlık Şiirsel Metin -->
+          <p class="text-lg sm:text-[1.32rem] italic leading-relaxed text-pink-100/85 font-light max-w-xs sm:max-w-sm">
+            seninle her şey daha güzel,<br/>
+            her gün daha anlamlı<br/>
+            ve her an daha özel
+          </p>
+
+          <!-- Parlak Çerçeveli '✦ iyi ki varsın' Butonu -->
+          <button id="heroLoveBtn" onclick="triggerLoveSurprise()"
+            class="btn-glow-pill mt-6 px-8 py-3 rounded-full flex items-center gap-2.5 text-pink-50 italic text-lg sm:text-xl tracking-wide cursor-pointer group">
+            <svg class="w-5 h-5 text-pink-200 transition-transform duration-500 group-hover:rotate-90 group-hover:scale-125" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C12.3 7.6 16.4 11.7 22 12C16.4 12.3 12.3 16.4 12 22C11.7 16.4 7.6 12.3 2 12C7.6 11.7 11.7 7.6 12 2Z"/>
+            </svg>
+            <span>iyi ki varsın</span>
+          </button>
+
+          <!-- Sol Alt Kısımda Su Yüzeyinde Duran 3D Kristal Cam Kalp ve Suya Yansıması -->
+          <div class="mt-6 sm:mt-8 relative flex flex-col items-center">
+            <div id="crystalHeartBtn" onclick="interactCrystalHeart()" title="Kristal kalbe dokun"
+              class="crystal-heart-wrap relative w-28 h-24 sm:w-36 sm:h-28 flex items-center justify-center group">
+              <!-- Kristal Cam Kalp SVG -->
+              <svg viewBox="0 0 160 140" class="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="crystalBody" x1="15%" y1="10%" x2="85%" y2="90%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+                    <stop offset="30%" stop-color="#ffb6d5" stop-opacity="0.42"/>
+                    <stop offset="68%" stop-color="#b83b74" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#ffd9ea" stop-opacity="0.75"/>
+                  </linearGradient>
+                  <linearGradient id="crystalFacet1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#ff85b3" stop-opacity="0.05"/>
+                  </linearGradient>
+                  <linearGradient id="crystalRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="50%" stop-color="#ff9ec6"/>
+                    <stop offset="100%" stop-color="#ffe6f2"/>
+                  </linearGradient>
+                </defs>
+                <!-- Su Halkaları -->
+                <ellipse cx="80" cy="126" rx="68" ry="8" fill="none" stroke="rgba(255,180,215,0.45)" stroke-width="1"/>
+                <ellipse cx="80" cy="127" rx="50" ry="5" fill="none" stroke="rgba(255,215,235,0.65)" stroke-width="1.2"/>
+                
+                <!-- Ana Kalp Formu -->
+                <path d="M80 124 C74 118, 22 84, 22 46 C22 23, 41 11, 59 17 C69 20, 76 28, 80 36 C84 28, 91 20, 101 17 C119 11, 138 23, 138 46 C138 84, 86 118, 80 124 Z"
+                  fill="url(#crystalBody)" stroke="url(#crystalRim)" stroke-width="2"/>
+                
+                <!-- İç Elmas Faset Çizgileri -->
+                <path d="M80 36 L55 56 L80 124 L105 56 Z" fill="url(#crystalFacet1)" stroke="rgba(255,255,255,0.35)" stroke-width="0.9"/>
+                <path d="M22 46 L55 56 L59 17" fill="none" stroke="rgba(255,230,242,0.45)" stroke-width="0.9"/>
+                <path d="M138 46 L105 56 L101 17" fill="none" stroke="rgba(255,230,242,0.45)" stroke-width="0.9"/>
+                <path d="M26 62 L55 56 L80 124" fill="none" stroke="rgba(255,180,215,0.35)" stroke-width="0.8"/>
+                <path d="M134 62 L105 56 L80 124" fill="none" stroke="rgba(255,180,215,0.35)" stroke-width="0.8"/>
+
+                <!-- Işık Parlamaları (Sparkles) -->
+                <path d="M40 32 C40.5 38, 42 39.5 48 40 C42 40.5 40.5 42 40 48 C39.5 42 38 40.5 32 40 C38 39.5 39.5 38 40 32 Z" fill="#ffffff"/>
+                <path d="M114 68 C114.4 73, 116 74.6 121 75 C116 75.4 114.4 77 114 82 C113.6 77 112 75.4 107 75 C112 74.6 113.6 73 114 68 Z" fill="#fff2f8"/>
+                <circle cx="52" cy="78" r="2.2" fill="#ffffff" opacity="0.9"/>
+              </svg>
+
+              <!-- Suya Yansıması (Ters ve Dalgalı Opak Yansıma) -->
+              <div class="absolute -bottom-11 w-24 h-12 opacity-40 blur-[1.5px] scale-y-[-0.55] pointer-events-none">
+                <svg viewBox="0 0 160 140" class="w-full h-full">
+                  <path d="M80 124 C74 118, 22 84, 22 46 C22 23, 41 11, 59 17 C69 20, 76 28, 80 36 C84 28, 91 20, 101 17 C119 11, 138 23, 138 46 C138 84, 86 118, 80 124 Z"
+                    fill="none" stroke="#ff9ec6" stroke-width="4" stroke-dasharray="12 5"/>
+                </svg>
+              </div>
+            </div>
+            <!-- Kristal kalbe tıklanınca beliren mini romantik söz balonu -->
+            <div id="crystalQuoteToast" class="mt-2 px-3.5 py-1 rounded-full romantic-glass text-xs sm:text-sm italic text-pink-100 opacity-0 transition-all duration-500 pointer-events-none">
+              "Kalbim her atışında senin adını fısıldıyor..."
+            </div>
+          </div>
+        </div>
+
+        <!-- MERKEZ / SAĞ-ORTA KOLON: Çiy Damlalı Dev Pembe Zambak (Pink Lily), Parıltılı Kelebek ve Sağ Alt Kurdeleli Kart -->
+        <div class="lg:col-span-7 relative flex flex-col items-center justify-center min-h-[380px] sm:min-h-[470px]">
+          
+          <!-- Pembe Zambak İllüstrasyonu + Parıltılı Kelebek -->
+          <div class="relative w-full max-w-[540px] aspect-[1.08/1] flex items-center justify-center animate-float-lily select-none">
+            
+            <!-- Parıltılı Şeffaf Pembe Kelebek (Sağ üst yaprağın üzerinde) -->
+            <button onclick="flutterButterflyBurst()" title="Işıltılı kelebeğe dokun"
+              class="animate-butterfly absolute top-[2%] right-[12%] sm:right-[14%] w-24 h-24 sm:w-32 sm:h-32 z-30 cursor-pointer focus:outline-none group" aria-label="Parıltılı Kelebek">
+              <svg viewBox="0 0 160 160" class="w-full h-full overflow-visible drop-shadow-[0_0_16px_rgba(255,175,215,0.95)]">
+                <defs>
+                  <linearGradient id="wingGrad1" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                    <stop offset="35%" stop-color="#ff9ec6" stop-opacity="0.48"/>
+                    <stop offset="85%" stop-color="#ffcce2" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85"/>
+                  </linearGradient>
+                  <linearGradient id="wingRim" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="60%" stop-color="#ffb3d1"/>
+                    <stop offset="100%" stop-color="#ffffff"/>
+                  </linearGradient>
+                </defs>
+                <!-- Arka Kanat -->
+                <path d="M52 104 C56 64, 86 24, 114 28 C126 30, 122 58, 102 82 C88 96, 68 104, 52 104 Z"
+                  fill="url(#wingGrad1)" stroke="url(#wingRim)" stroke-width="1.6" opacity="0.75"/>
+                <!-- Ön Büyük Üst Kanat -->
+                <path d="M48 108 C42 62, 68 14, 96 14 C112 14, 106 48, 92 74 C78 96, 62 106, 48 108 Z"
+                  fill="url(#wingGrad1)" stroke="url(#wingRim)" stroke-width="2"/>
+                <!-- Alt Kuyruklu Kanat -->
+                <path d="M50 108 C72 96, 114 96, 130 112 C138 120, 144 128, 148 127 C142 132, 132 130, 122 126 C102 136, 68 128, 50 108 Z"
+                  fill="url(#wingGrad1)" stroke="url(#wingRim)" stroke-width="1.8"/>
+                <!-- Kanat Damarları -->
+                <path d="M50 106 Q78 64 95 22" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+                <path d="M50 106 Q86 78 112 42" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+                <path d="M52 108 Q94 108 128 116" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.9"/>
+                <!-- Parlayan Kelebek Gövdesi & Antenler -->
+                <path d="M40 114 L56 98" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="42" cy="112" r="5.5" fill="#ffffff" opacity="0.85"/>
+                <path d="M42 108 Q30 92 24 90" fill="none" stroke="#ffd6e8" stroke-width="1.1"/>
+                <path d="M45 106 Q36 88 32 84" fill="none" stroke="#ffd6e8" stroke-width="1.1"/>
+              </svg>
+            </button>
+
+            <!-- DETAYLI SANATSAL PEMBE ZAMBAK (PINK LILY) & TOMURCUK SVG -->
+            <svg viewBox="0 0 620 560" class="w-full h-full overflow-visible drop-shadow-[0_14px_35px_rgba(220,65,130,0.35)]">
+              <defs>
+                <!-- Yaprak Gradyanları -->
+                <radialGradient id="petalMain" cx="45%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#ffd6e7"/>
+                  <stop offset="28%" stop-color="#f472a8"/>
+                  <stop offset="68%" stop-color="#b82964"/>
+                  <stop offset="92%" stop-color="#6b1138"/>
+                  <stop offset="100%" stop-color="#ffdce9"/>
+                </radialGradient>
+
+                <linearGradient id="petalLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe8f2"/>
+                  <stop offset="35%" stop-color="#f98ab8"/>
+                  <stop offset="78%" stop-color="#a82058"/>
+                  <stop offset="100%" stop-color="#520c29"/>
+                </linearGradient>
+
+                <linearGradient id="petalDeep" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#f279ab"/>
+                  <stop offset="50%" stop-color="#9e1d52"/>
+                  <stop offset="100%" stop-color="#3b071d"/>
+                </linearGradient>
+
+                <linearGradient id="lilyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#435432"/>
+                  <stop offset="50%" stop-color="#222e19"/>
+                  <stop offset="100%" stop-color="#0d1408"/>
+                </linearGradient>
+
+                <linearGradient id="budGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#e598b8"/>
+                  <stop offset="45%" stop-color="#993b63"/>
+                  <stop offset="85%" stop-color="#4e5c3b"/>
+                  <stop offset="100%" stop-color="#26331b"/>
+                </linearGradient>
+
+                <radialGradient id="dewDrop" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#ffd6e8" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#8c1646" stop-opacity="0.65"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Sap ve Koyu Yeşil Zambak Yaprakları -->
+              <path d="M328 290 L336 525" stroke="#243318" stroke-width="9" stroke-linecap="round"/>
+              <!-- Arka Yapraklar -->
+              <path d="M326 240 C265 180, 195 168, 132 186 C188 205, 255 225, 326 260 Z" fill="url(#lilyLeaf)" stroke="rgba(180,210,150,0.22)" stroke-width="1"/>
+              <path d="M342 245 C415 190, 495 185, 560 212 C495 224, 420 238, 342 268 Z" fill="url(#lilyLeaf)" stroke="rgba(180,210,150,0.22)" stroke-width="1"/>
+              <path d="M325 385 C255 372, 185 390, 142 428 C202 420, 265 408, 328 405 Z" fill="url(#lilyLeaf)"/>
+              <path d="M338 395 C415 382, 488 402, 535 442 C472 432, 405 418, 336 415 Z" fill="url(#lilyLeaf)"/>
+
+              <!-- Üstteki Kapalı Zambak Tomurcuğu -->
+              <g transform="translate(302, 58) rotate(8)">
+                <path d="M36 0 C56 38, 62 96, 44 152 L22 152 C8 96, 14 38, 36 0 Z" fill="url(#budGrad)" stroke="rgba(255,190,220,0.4)" stroke-width="1.2"/>
+                <path d="M36 0 C40 48, 41 102, 35 152" fill="none" stroke="rgba(255,215,232,0.45)" stroke-width="1.2"/>
+                <path d="M36 0 C26 48, 25 102, 29 152" fill="none" stroke="rgba(55,70,40,0.55)" stroke-width="1.1"/>
+              </g>
+
+              <!-- ARKA KATMAN TAÇ YAPRAKLARI -->
+              <!-- Üst Sol Taç Yaprak -->
+              <path d="M318 282 C275 215, 222 162, 162 166 C148 167, 146 184, 158 196 C172 212, 165 245, 195 268 C232 296, 282 298, 318 282 Z"
+                fill="url(#petalDeep)" stroke="rgba(255,205,228,0.55)" stroke-width="1.4"/>
+              <!-- Üst Sağ Taç Yaprak -->
+              <path d="M334 282 C372 204, 422 148, 478 154 C494 156, 495 174, 482 188 C465 206, 475 244, 442 270 C408 296, 365 296, 334 282 Z"
+                fill="url(#petalMain)" stroke="rgba(255,215,234,0.65)" stroke-width="1.5"/>
+
+              <!-- ORTA KATMAN GENİŞ TAÇ YAPRAKLAR -->
+              <!-- Sol Dalgalı Büyük Taç Yaprak -->
+              <path d="M322 292 C255 256, 165 248, 108 282 C88 294, 86 322, 106 336 C118 344, 114 366, 134 374 C174 390, 255 358, 322 308 Z"
+                fill="url(#petalLight)" stroke="rgba(255,222,238,0.75)" stroke-width="1.6"/>
+              <!-- Sol Yaprak Orta Damar & Çiller -->
+              <path d="M316 296 C242 284, 168 292, 104 316" fill="none" stroke="rgba(255,230,242,0.55)" stroke-width="1.5"/>
+
+              <!-- Sağ Dalgalı Büyük Taç Yaprak -->
+              <path d="M332 292 C402 252, 492 246, 548 282 C568 295, 566 324, 544 336 C530 344, 536 368, 514 376 C472 392, 392 356, 332 308 Z"
+                fill="url(#petalLight)" stroke="rgba(255,222,238,0.75)" stroke-width="1.6"/>
+              <!-- Sağ Yaprak Orta Damar -->
+              <path d="M338 296 C412 282, 486 290, 550 315" fill="none" stroke="rgba(255,230,242,0.55)" stroke-width="1.5"/>
+
+              <!-- ÖN KATMAN TAÇ YAPRAKLAR -->
+              <!-- Alt Sol Ön Taç Yaprak -->
+              <path d="M324 304 C264 338, 212 404, 218 468 C220 486, 240 494, 256 484 C272 474, 294 486, 308 466 C332 430, 338 358, 328 308 Z"
+                fill="url(#petalMain)" stroke="rgba(255,220,236,0.7)" stroke-width="1.5"/>
+              <path d="M324 310 C292 368, 262 426, 242 480" fill="none" stroke="rgba(255,232,243,0.5)" stroke-width="1.4"/>
+
+              <!-- Alt Sağ Ön Taç Yaprak -->
+              <path d="M332 304 C394 338, 444 404, 438 468 C436 486, 416 494, 400 484 C384 474, 362 486, 348 466 C324 430, 318 358, 328 308 Z"
+                fill="url(#petalMain)" stroke="rgba(255,220,236,0.7)" stroke-width="1.5"/>
+              <path d="M332 310 C364 368, 394 426, 414 480" fill="none" stroke="rgba(255,232,243,0.5)" stroke-width="1.4"/>
+
+              <!-- Zambak Benekleri (Koyu Bordo Noktacıklar) -->
+              <g fill="#4a0722" opacity="0.72">
+                <circle cx="275" cy="285" r="2.1"/><circle cx="255" cy="296" r="2.4"/><circle cx="235" cy="288" r="1.8"/>
+                <circle cx="262" cy="312" r="2.2"/><circle cx="220" cy="306" r="2.0"/><circle cx="290" cy="302" r="1.9"/>
+                <circle cx="382" cy="284" r="2.2"/><circle cx="404" cy="295" r="2.4"/><circle cx="422" cy="286" r="1.9"/>
+                <circle cx="395" cy="312" r="2.1"/><circle cx="436" cy="305" r="2.0"/><circle cx="368" cy="300" r="1.8"/>
+                <circle cx="305" cy="355" r="2.2"/><circle cx="288" cy="382" r="2.4"/><circle cx="312" cy="396" r="1.9"/>
+                <circle cx="352" cy="355" r="2.2"/><circle cx="368" cy="382" r="2.4"/><circle cx="346" cy="396" r="1.9"/>
+                <circle cx="365" cy="242" r="2.0"/><circle cx="388" cy="222" r="2.2"/><circle cx="285" cy="240" r="2.0"/>
+              </g>
+
+              <!-- ZAMBAK ERKEK & DİŞİ ORGANLARI (STAMENLER & POLEN BAŞÇIKLARI) -->
+              <g stroke-linecap="round">
+                <!-- Stamen Sapları -->
+                <path d="M326 296 Q304 238 294 202" fill="none" stroke="#d9e8b5" stroke-width="2.3"/>
+                <path d="M328 296 Q318 226 316 184" fill="none" stroke="#e4f0c5" stroke-width="2.4"/>
+                <path d="M330 296 Q336 224 344 182" fill="none" stroke="#e4f0c5" stroke-width="2.4"/>
+                <path d="M332 296 Q354 234 370 198" fill="none" stroke="#d9e8b5" stroke-width="2.3"/>
+                <path d="M329 296 Q329 236 330 194" fill="none" stroke="#f2fad9" stroke-width="2.8"/>
+
+                <!-- Kadifemsi Koyu Kızıl-Kahve Polen Başçıkları -->
+                <ellipse cx="293" cy="199" rx="5" ry="13" transform="rotate(-18 293 199)" fill="#5c131c" stroke="#d96b43" stroke-width="1.1"/>
+                <ellipse cx="316" cy="181" rx="5" ry="14" transform="rotate(-6 316 181)" fill="#63151f" stroke="#e0744a" stroke-width="1.1"/>
+                <ellipse cx="345" cy="179" rx="5" ry="14" transform="rotate(10 345 179)" fill="#63151f" stroke="#e0744a" stroke-width="1.1"/>
+                <ellipse cx="371" cy="195" rx="5" ry="13" transform="rotate(22 371 195)" fill="#5c131c" stroke="#d96b43" stroke-width="1.1"/>
+                <!-- Orta Tepecik -->
+                <ellipse cx="330" cy="190" rx="5.5" ry="7" fill="#c94b7c" stroke="#ffd1e3" stroke-width="1.2"/>
+              </g>
+
+              <!-- Yapraklar Üzerindeki Parlak Çiy Damlaları -->
+              <g>
+                <circle cx="185" cy="285" r="4.2" fill="url(#dewDrop)"/>
+                <circle cx="145" cy="318" r="3.4" fill="url(#dewDrop)"/>
+                <circle cx="215" cy="336" r="4.6" fill="url(#dewDrop)"/>
+                <circle cx="445" cy="282" r="4.4" fill="url(#dewDrop)"/>
+                <circle cx="492" cy="316" r="3.8" fill="url(#dewDrop)"/>
+                <circle cx="422" cy="340" r="4.5" fill="url(#dewDrop)"/>
+                <circle cx="265" cy="418" r="4.2" fill="url(#dewDrop)"/>
+                <circle cx="388" cy="422" r="4.4" fill="url(#dewDrop)"/>
+                <circle cx="435" cy="205" r="3.6" fill="url(#dewDrop)"/>
+                <circle cx="205" cy="208" r="3.5" fill="url(#dewDrop)"/>
+              </g>
+
+              <!-- Çiçek Kenarlarında 4 Köşeli Işıltılar -->
+              <path d="M114 274 C114.5 281, 117 283.5 124 284 C117 284.5 114.5 287 114 294 C113.5 287 111 284.5 104 284 C111 283.5 113.5 281 114 274 Z" fill="#fff5fa"/>
+              <path d="M538 274 C538.5 281, 541 283.5 548 284 C541 284.5 538.5 287 538 294 C537.5 287 535 284.5 528 284 C535 283.5 537.5 281 538 274 Z" fill="#fff5fa"/>
+              <path d="M236 476 C236.4 481, 238 482.6 243 483 C238 483.4 236.4 485 236 490 C235.6 485 234 483.4 229 483 C234 482.6 235.6 481 236 476 Z" fill="#ffe6f2"/>
+            </svg>
+          </div>
+
+          <!-- SAĞ ALT-ORTA: Üst Çerçevesinde Pembe Fiyonk Bulunan Şeffaf Glassmorphism Hikaye Kartı -->
+          <div class="sm:absolute sm:right-2 sm:bottom-8 z-30 mt-3 sm:mt-0 w-56 sm:w-60">
+            <div class="romantic-glass romantic-glass-hover relative rounded-2xl px-5 pt-7 pb-4 text-center">
+              <!-- Üst Çerçevenin Tam Ortasındaki Pembe Fiyonk (Kurdele) -->
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-2 bg-[#140712] rounded-full border border-pink-200/30 shadow-[0_0_12px_rgba(255,133,179,0.5)]">
+                <svg class="w-7 h-5 text-pink-300" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 11 C13 4, 4 3, 5 10 C6 15, 13 13, 18 11 Z"/>
+                  <path d="M18 11 C23 4, 32 3, 31 10 C30 15, 23 13, 18 11 Z"/>
+                  <path d="M18 11 L12 21"/>
+                  <path d="M18 11 L24 21"/>
+                  <circle cx="18" cy="11" r="1.6" fill="currentColor"/>
+                </svg>
+              </div>
+
+              <p class="italic text-base sm:text-[1.08rem] leading-snug text-pink-100/95">
+                seninle olmak<br/>
+                hayatımın en güzel<br/>
+                hikayesi
+              </p>
+
+              <!-- Tıklanabilir Kalp İkonu & Sevgi Sayacı -->
+              <button id="storyHeartBtn" onclick="toggleStoryHeart()" title="Hikayemize kalp bırak"
+                class="mt-3 inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full hover:bg-pink-400/15 transition-all cursor-pointer group">
+                <svg id="storyHeartSvg" class="w-5 h-5 text-pink-200 transition-transform duration-300 group-hover:scale-125" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span id="storyHeartCount" class="text-xs font-sans-clean text-pink-200/80 hidden">1</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ALT BİLGİ KARTI (BOTTOM BAR - 4 Sütunlu İnteraktif Cam Çerçeve) -->
+      <div class="relative z-30 w-full max-w-5xl mx-auto mt-2">
+        <div class="romantic-glass rounded-2xl sm:rounded-3xl grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-pink-200/25 overflow-hidden">
+          
+          <!-- 1. Sütun: sonsuz sevgi -->
+          <button onclick="openBottomCardModal(0)"
+            class="py-4 px-3 flex flex-col items-center justify-center gap-2 hover:bg-pink-400/10 transition-all cursor-pointer group">
+            <svg class="w-6 h-6 text-pink-200 group-hover:scale-110 group-hover:rotate-45 transition-transform drop-shadow-[0_0_8px_rgba(255,150,195,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 2C12.4 7.8 16.2 11.6 22 12C16.2 12.4 12.4 16.2 12 22C11.6 16.2 7.8 12.4 2 12C7.8 11.6 11.6 7.8 12 2Z"/>
+            </svg>
+            <span class="italic text-base sm:text-lg text-pink-100/95 group-hover:text-white">sonsuz sevgi</span>
+          </button>
+
+          <!-- 2. Sütun: her zaman yanında -->
+          <button onclick="openBottomCardModal(1)"
+            class="py-4 px-3 flex flex-col items-center justify-center gap-2 hover:bg-pink-400/10 transition-all cursor-pointer group">
+            <svg class="w-6 h-6 text-pink-200 group-hover:scale-110 transition-transform drop-shadow-[0_0_8px_rgba(255,150,195,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22V11"/>
+              <path d="M12 11C9 11 7 8.5 7 5.5C7 4 8 3 9.5 3C10.8 3 11.7 4 12 5.2C12.3 4 13.2 3 14.5 3C16 3 17 4 17 5.5C17 8.5 15 11 12 11Z"/>
+              <path d="M12 17C9.5 17 8 15.5 8 13.5"/>
+              <path d="M12 17C14.5 17 16 15.5 16 13.5"/>
+            </svg>
+            <span class="italic text-base sm:text-lg text-pink-100/95 group-hover:text-white">her zaman yanında</span>
+          </button>
+
+          <!-- 3. Sütun: iyi ki hayatımdasın -->
+          <button onclick="openBottomCardModal(2)"
+            class="py-4 px-3 flex flex-col items-center justify-center gap-2 hover:bg-pink-400/10 transition-all cursor-pointer group">
+            <svg class="w-6 h-6 text-pink-200 group-hover:scale-110 transition-transform drop-shadow-[0_0_8px_rgba(255,150,195,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="italic text-base sm:text-lg text-pink-100/95 group-hover:text-white">iyi ki hayatımdasın</span>
+          </button>
+
+          <!-- 4. Sütun: daima birlikte -->
+          <button onclick="openBottomCardModal(3)"
+            class="py-4 px-3 flex flex-col items-center justify-center gap-2 hover:bg-pink-400/10 transition-all cursor-pointer group">
+            <svg class="w-7 h-6 text-pink-200 group-hover:scale-110 transition-transform drop-shadow-[0_0_8px_rgba(255,150,195,0.75)]" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M9.5 4.5C6.5 4.5 4.5 6.5 4.5 9C4.5 11.5 6.5 13.5 9.5 13.5C13 13.5 15 4.5 18.5 4.5C21.5 4.5 23.5 6.5 23.5 9C23.5 11.5 21.5 13.5 18.5 13.5C15 13.5 13 4.5 9.5 4.5Z"/>
+            </svg>
+            <span class="italic text-base sm:text-lg text-pink-100/95 group-hover:text-white">daima birlikte</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BÖLÜM: HAKKINDA ==================== -->
+    <section id="section-about" class="page-section hidden py-8 max-w-5xl mx-auto w-full z-20">
+      <div class="text-center mb-8">
+        <span class="text-pink-300/80 italic text-lg">çiçeklerin dilinde aşk</span>
+        <h2 class="title-pink-lily text-4xl sm:text-6xl mt-1">Pembe Zambağın Anlamı</h2>
+        <div class="w-48 mx-auto flex items-center justify-center gap-2 mt-3">
+          <span class="h-[1px] flex-1 bg-pink-200/35"></span>
+          <span class="text-pink-300 text-sm">✦</span>
+          <span class="h-[1px] flex-1 bg-pink-200/35"></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="romantic-glass romantic-glass-hover rounded-3xl p-7 text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-pink-400/15 border border-pink-200/35 flex items-center justify-center text-pink-200 text-xl">✦</div>
+          <h3 class="font-playfair italic text-2xl text-pink-100 mb-2">Derin Hayranlık</h3>
+          <p class="italic text-lg text-pink-100/80 leading-relaxed">
+            Pembe zambak, kalpten gelen saf hayranlığın ve ilk günkü heyecanı hiç kaybetmeyen büyüleyici bir sevginin simgesidir.
+          </p>
+        </div>
+
+        <div class="romantic-glass romantic-glass-hover rounded-3xl p-7 text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-pink-400/15 border border-pink-200/35 flex items-center justify-center text-pink-200 text-xl">♡</div>
+          <h3 class="font-playfair italic text-2xl text-pink-100 mb-2">Zarafet ve Tutku</h3>
+          <p class="italic text-lg text-pink-100/80 leading-relaxed">
+            Gece karanlığında bile ışık saçan yaprakları gibi, varlığın hayatımın en karanlık anlarını bile umut ve sevgiyle aydınlatır.
+          </p>
+        </div>
+
+        <div class="romantic-glass romantic-glass-hover rounded-3xl p-7 text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-pink-400/15 border border-pink-200/35 flex items-center justify-center text-pink-200 text-xl">∞</div>
+          <h3 class="font-playfair italic text-2xl text-pink-100 mb-2">Ölümsüz Bağlılık</h3>
+          <p class="italic text-lg text-pink-100/80 leading-relaxed">
+            Su yüzeyinde açan bir zambak misali, köklerimiz aynı duyguda buluştu; her mevsim yeniden çiçek açan bir hikaye bizimkisi.
+          </p>
+        </div>
+      </div>
+
+      <div class="romantic-glass rounded-3xl p-7 sm:p-10 mt-8 text-center max-w-3xl mx-auto">
+        <p class="italic text-xl sm:text-2xl text-pink-100/95 leading-relaxed">
+          "Milyonlarca çiçeğin arasında gözlerimin tek aradığı, ruhumun tek dinlendiği yer senin yanın. Sen benim Pink Lily'msin..."
+        </p>
+        <button onclick="switchSection('message')" class="btn-glow-pill mt-6 px-7 py-2.5 rounded-full italic text-lg text-pink-50 cursor-pointer">
+          ✦ sana özel mektubumu oku
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BÖLÜM: MESAJIM (İNTERAKTİF ZARF & KİŞİSELLEŞTİRME) ==================== -->
+    <section id="section-message" class="page-section hidden py-8 max-w-4xl mx-auto w-full z-20">
+      <div class="text-center mb-6">
+        <span class="text-pink-300/80 italic text-lg">kalbimden dökülen satırlar</span>
+        <h2 class="title-pink-lily text-4xl sm:text-6xl mt-1">Sana Özel Mesajım</h2>
+      </div>
+
+      <!-- Zarf Açma Kartı -->
+      <div id="envelopeContainer" class="romantic-glass rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-5 border-b border-pink-200/20">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl text-pink-300">✉</span>
+            <div>
+              <h3 class="font-playfair italic text-2xl text-pink-100">Sevgili Pink Lily'me,</h3>
+              <p class="text-sm italic text-pink-200/70">Mühürlü kalp zarfına dokunarak mektubu aç veya kendi notunu ekle</p>
+            </div>
+          </div>
+          <button id="toggleEnvelopeBtn" onclick="toggleEnvelope()"
+            class="btn-glow-pill px-5 py-2 rounded-full italic text-base text-pink-50 cursor-pointer">
+            ✦ zarfı aç / kapat
+          </button>
+        </div>
+
+        <!-- Mektup İçeriği -->
+        <div id="letterBody" class="mt-6 space-y-4 italic text-xl sm:text-2xl leading-relaxed text-pink-100/95 transition-all duration-700">
+          <p id="letterGreeting">Canım Sevgilim,</p>
+          <p id="letterMainText">
+            Hayatıma girdiğin günden beri her sabah daha parlak, her gece yıldızlar daha yakın. Tıpkı suyun üzerinde zarafetle açan bir pembe zambak gibi, ruhuma dokunduğun her yerde güzellikler yeşerttin.
+          </p>
+          <p id="letterSecondText">
+            Gülüşün en sevdiğim melodi, varlığın en güvenli limanım. İyi ki varsın, iyi ki benimlesin ve iyi ki hayatımın en güzel hikayesisin...
+          </p>
+          <div class="pt-4 flex items-center justify-between border-t border-pink-200/15">
+            <span id="letterSignature" class="text-pink-300 text-2xl">Sonsuz sevgiyle, Senin... ♡</span>
+            <button onclick="openEditLetterModal()" class="text-sm font-sans-clean px-4 py-1.5 rounded-full border border-pink-200/35 hover:bg-pink-400/15 text-pink-200 transition-colors cursor-pointer">
+              ✎ Mektubu Özelleştir
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BÖLÜM: GALERİ ==================== -->
+    <section id="section-gallery" class="page-section hidden py-8 max-w-6xl mx-auto w-full z-20">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-pink-300/80 italic text-lg">ışıldayan anılarımız</span>
+          <h2 class="title-pink-lily text-4xl sm:text-5xl">Pembe Zambak Galerisi</h2>
+        </div>
+        <label class="btn-glow-pill px-5 py-2.5 rounded-full italic text-base text-pink-50 cursor-pointer inline-flex items-center gap-2">
+          <span>+ Kendi Anını Ekle</span>
+          <input type="file" id="galleryUploadInput" accept="image/*" class="hidden" onchange="handleGalleryUpload(event)" />
+        </label>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Varsayılan Sanatsal Kart 1 -->
+        <div onclick="openGalleryLightbox(0)" class="romantic-glass romantic-glass-hover rounded-3xl overflow-hidden cursor-pointer group">
+          <div class="h-56 relative flex items-center justify-center bg-gradient-to-b from-[#2b0d24] to-[#0d040c] overflow-hidden">
+            <svg viewBox="0 0 200 180" class="w-40 h-40 group-hover:scale-110 transition-transform duration-700">
+              <defs>
+                <radialGradient id="galG1" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#ffd6e8"/>
+                  <stop offset="60%" stop-color="#e85894"/>
+                  <stop offset="100%" stop-color="#4d0d29"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="90" r="65" fill="rgba(255,133,179,0.12)"/>
+              <path d="M100 25 C118 55, 122 80, 100 100 C78 80, 82 55, 100 25 Z" fill="url(#galG1)"/>
+              <path d="M100 100 C130 78, 158 78, 172 95 C148 112, 122 112, 100 100 Z" fill="url(#galG1)"/>
+              <path d="M100 100 C70 78, 42 78, 28 95 C52 112, 78 112, 100 100 Z" fill="url(#galG1)"/>
+              <path d="M100 100 C122 122, 134 148, 120 165 C102 150, 96 125, 100 100 Z" fill="url(#galG1)"/>
+              <path d="M100 100 C78 122, 66 148, 80 165 C98 150, 104 125, 100 100 Z" fill="url(#galG1)"/>
+            </svg>
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-playfair italic text-xl text-pink-100">Ay Işığında İlk Çiçek</h4>
+            <p class="italic text-base text-pink-200/75 mt-1">"Seninle tanıştığım o büyülü gece..."</p>
+          </div>
+        </div>
+
+        <!-- Varsayılan Sanatsal Kart 2 -->
+        <div onclick="openGalleryLightbox(1)" class="romantic-glass romantic-glass-hover rounded-3xl overflow-hidden cursor-pointer group">
+          <div class="h-56 relative flex items-center justify-center bg-gradient-to-b from-[#260b29] to-[#0a030b] overflow-hidden">
+            <svg viewBox="0 0 200 180" class="w-40 h-40 group-hover:scale-110 transition-transform duration-700">
+              <path d="M100 148 C92 140, 32 102, 32 58 C32 32, 54 18, 76 25 C88 29, 96 38, 100 48 C104 38, 112 29, 124 25 C146 18, 168 32, 168 58 C168 102, 108 140, 100 148 Z"
+                fill="rgba(255,150,195,0.28)" stroke="#ffb6d5" stroke-width="2"/>
+              <path d="M100 48 L72 72 L100 148 L128 72 Z" fill="rgba(255,255,255,0.2)"/>
+              <ellipse cx="100" cy="154" rx="64" ry="8" fill="none" stroke="rgba(255,182,213,0.45)" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-playfair italic text-xl text-pink-100">Kristal Kalp Yansıması</h4>
+            <p class="italic text-base text-pink-200/75 mt-1">"Su yüzeyinde parlayan sonsuz sadakat..."</p>
+          </div>
+        </div>
+
+        <!-- Varsayılan Sanatsal Kart 3 -->
+        <div onclick="openGalleryLightbox(2)" class="romantic-glass romantic-glass-hover rounded-3xl overflow-hidden cursor-pointer group">
+          <div class="h-56 relative flex items-center justify-center bg-gradient-to-b from-[#300d25] to-[#0c040b] overflow-hidden">
+            <svg viewBox="0 0 200 180" class="w-40 h-40 group-hover:scale-110 transition-transform duration-700">
+              <path d="M65 115 C60 65, 90 22, 122 24 C138 25, 130 62, 112 88 C96 108, 78 115, 65 115 Z"
+                fill="rgba(255,182,213,0.35)" stroke="#ffffff" stroke-width="1.8"/>
+              <path d="M66 116 C92 104, 136 106, 152 124 C132 138, 92 136, 66 116 Z"
+                fill="rgba(255,133,179,0.3)" stroke="#ffd1e6" stroke-width="1.6"/>
+              <circle cx="62" cy="118" r="5" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-playfair italic text-xl text-pink-100">Işıltılı Kelebek Dokunuşu</h4>
+            <p class="italic text-base text-pink-200/75 mt-1">"Kalbime konduğun en narin an..."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. BÖLÜM: SONSUZ SEVGİ (AŞK SAYACI & DİLEK YAPRAĞI) ==================== -->
+    <section id="section-eternal" class="page-section hidden py-8 max-w-5xl mx-auto w-full z-20">
+      <div class="text-center mb-8">
+        <span class="text-pink-300/80 italic text-lg">zamanın ötesinde</span>
+        <h2 class="title-pink-lily text-4xl sm:text-6xl mt-1">Sonsuz Sevgi & Dilek Gölü</h2>
+      </div>
+
+      <!-- Birlikte Geçen Zaman Sayacı -->
+      <div class="romantic-glass rounded-3xl p-6 sm:p-8 text-center mb-8">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+          <label for="loveStartDate" class="italic text-lg text-pink-200">Hikayemizin Başlangıç Tarihi:</label>
+          <input type="date" id="loveStartDate" onchange="updateLoveTimer()"
+            class="bg-[#1a0917] border border-pink-200/40 rounded-full px-4 py-1.5 text-pink-100 text-sm font-sans-clean focus:outline-none focus:border-pink-300" />
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+          <div class="rounded-2xl bg-pink-400/10 border border-pink-200/25 p-4">
+            <div id="timerDays" class="font-playfair text-3xl sm:text-4xl text-pink-100">365</div>
+            <div class="italic text-base text-pink-300/85 mt-1">gün</div>
+          </div>
+          <div class="rounded-2xl bg-pink-400/10 border border-pink-200/25 p-4">
+            <div id="timerHours" class="font-playfair text-3xl sm:text-4xl text-pink-100">12</div>
+            <div class="italic text-base text-pink-300/85 mt-1">saat</div>
+          </div>
+          <div class="rounded-2xl bg-pink-400/10 border border-pink-200/25 p-4">
+            <div id="timerMinutes" class="font-playfair text-3xl sm:text-4xl text-pink-100">45</div>
+            <div class="italic text-base text-pink-300/85 mt-1">dakika</div>
+          </div>
+          <div class="rounded-2xl bg-pink-400/10 border border-pink-200/25 p-4">
+            <div id="timerSeconds" class="font-playfair text-3xl sm:text-4xl text-pink-100">30</div>
+            <div class="italic text-base text-pink-300/85 mt-1">saniye</div>
+          </div>
+        </div>
+        <p class="italic text-lg text-pink-200/80 mt-5">...ve seninle geçecek sonsuz yarınlar ♡</p>
+      </div>
+
+      <!-- Su Yüzeyine Dilek Yaprağı Bırak -->
+      <div class="romantic-glass rounded-3xl p-6 sm:p-8 text-center">
+        <h3 class="font-playfair italic text-2xl sm:text-3xl text-pink-100 mb-2">Su Yüzeyine Bir Dilek Yaprağı Bırak</h3>
+        <p class="italic text-lg text-pink-200/75 mb-5">Dileğini yaz ve yıldızlı suya bırak; su dalgaları dileğini evrene taşısın.</p>
+        <div class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+          <input type="text" id="wishInput" placeholder="Örn: Seninle her bahar yeniden çiçek açmak..."
+            class="flex-1 bg-[#160713]/80 border border-pink-200/35 rounded-full px-5 py-3 text-pink-50 placeholder-pink-200/45 italic text-lg focus:outline-none focus:border-pink-300" />
+          <button onclick="releaseWishPetal()" class="btn-glow-pill px-7 py-3 rounded-full italic text-lg text-pink-50 cursor-pointer whitespace-nowrap">
+            ✦ Suya Bırak
+          </button>
+        </div>
+        <div id="wishList" class="mt-6 flex flex-wrap justify-center gap-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ÖZEL ROMANTİK MODAL PENCERESİ (alert() yerine kullanılır) -->
+  <div id="romanticModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="romantic-glass max-w-md w-full rounded-3xl p-7 text-center relative border border-pink-200/50 shadow-[0_0_50px_rgba(255,133,179,0.35)] transform transition-all">
+      <button onclick="closeRomanticModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full text-pink-200 hover:bg-pink-400/20 flex items-center justify-center cursor-pointer">✕</button>
+      <div id="modalIcon" class="text-3xl text-pink-300 mb-3">✦</div>
+      <h3 id="modalTitle" class="font-playfair italic text-2xl sm:text-3xl text-pink-50 mb-3">İyi Ki Varsın</h3>
+      <p id="modalBody" class="italic text-lg sm:text-xl text-pink-100/90 leading-relaxed mb-6">
+        Seninle geçen her an, gökyüzündeki en parlak yıldızdan bile daha değerli.
+      </p>
+      <div id="modalCustomArea" class="hidden mb-5 text-left space-y-3"></div>
+      <button id="modalActionBtn" onclick="closeRomanticModal()" class="btn-glow-pill px-8 py-2.5 rounded-full italic text-lg text-pink-50 cursor-pointer">
+        ♡ Kalbimde Sakla
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CANVAS BÜYÜLÜ ATMOSFER MOTORU (YILDIZLAR, UÇUŞAN YAPRAKLAR, SU YANSIMASI)
+    // =========================================================================
+    const canvas = document.getElementById('magicCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let dreamMode = false;
+    let time = 0;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initSceneElements();
+    });
+
+    // Parıldayan Yıldızlar & 4 Köşeli Işıltılar
+    let stars = [];
+    // Süzülen Pembe Zambak / Gül Yaprakları
+    let petals = [];
+    // Tıklama ile oluşan kalp & ışıltı parçacıkları
+    let burstParticles = [];
+    // Su yüzeyi ışık yansıma çizgileri
+    let waterRipples = [];
+
+    function initSceneElements() {
+      const starCount = Math.min(130, Math.floor((width * height) / 11000));
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * (height * 0.72),
+        size: Math.random() * 1.8 + 0.4,
+        isFourPoint: Math.random() > 0.84,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.03
+      }));
+
+      const petalCount = width < 640 ? 9 : 14;
+      petals = Array.from({ length: petalCount }, () => createPetal(true));
+
+      waterRipples = Array.from({ length: 34 }, (_, i) => ({
+        yRatio: i / 34,
+        phase: Math.random() * Math.PI * 2,
+        widthFactor: 0.25 + Math.random() * 0.65,
+        offsetX: (Math.random() - 0.5) * 0.35
+      }));
+    }
+
+    function createPetal(randomY = false) {
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * (height * 0.78) : -30,
+        size: 10 + Math.random() * 14,
+        speedY: 0.35 + Math.random() * 0.65,
+        speedX: (Math.random() - 0.45) * 0.6,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.025,
+        swayPhase: Math.random() * Math.PI * 2,
+        opacity: 0.55 + Math.random() * 0.4
+      };
+    }
+
+    function drawFourPointStar(x, y, radius, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = `rgba(255, 228, 242, ${alpha})`;
+      ctx.shadowColor = 'rgba(255, 150, 200, 0.95)';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      const inner = radius * 0.16;
+      ctx.moveTo(0, -radius);
+      ctx.quadraticCurveTo(inner, -inner, radius, 0);
+      ctx.quadraticCurveTo(inner, inner, 0, radius);
+      ctx.quadraticCurveTo(-inner, inner, -radius, 0);
+      ctx.quadraticCurveTo(-inner, -inner, 0, -radius);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSinglePetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.globalAlpha = p.opacity;
+
+      const grad = ctx.createLinearGradient(-p.size, -p.size * 0.5, p.size, p.size * 0.5);
+      grad.addColorStop(0, '#ffd4e6');
+      grad.addColorStop(0.5, '#e8649b');
+      grad.addColorStop(1, '#7a1641');
+
+      ctx.fillStyle = grad;
+      ctx.shadowColor = 'rgba(255, 133, 179, 0.45)';
+      ctx.shadowBlur = 8;
+
+      ctx.beginPath();
+      ctx.moveTo(-p.size, 0);
+      ctx.bezierCurveTo(-p.size * 0.4, -p.size * 0.75, p.size * 0.5, -p.size * 0.55, p.size, 0);
+      ctx.bezierCurveTo(p.size * 0.45, p.size * 0.65, -p.size * 0.4, p.size * 0.55, -p.size, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Alt Kısımdaki Karanlık Su Yüzeyi & Pembe Zambak Yansımaları
+    function drawWaterSurfaceAndReflections() {
+      const waterTop = height * 0.72;
+      const waterHeight = height - waterTop;
+
+      // Su taban gradyanı
+      const waterGrad = ctx.createLinearGradient(0, waterTop, 0, height);
+      waterGrad.addColorStop(0, 'rgba(18, 6, 16, 0.75)');
+      waterGrad.addColorStop(0.25, 'rgba(32, 9, 25, 0.88)');
+      waterGrad.addColorStop(1, 'rgba(8, 2, 7, 0.96)');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, waterTop, width, waterHeight);
+
+      // Ufuk çizgisi ince parlak su parıltısı
+      const horizonGrad = ctx.createLinearGradient(width * 0.15, waterTop, width * 0.85, waterTop);
+      horizonGrad.addColorStop(0, 'rgba(255, 133, 179, 0)');
+      horizonGrad.addColorStop(0.5, 'rgba(255, 185, 218, 0.42)');
+      horizonGrad.addColorStop(1, 'rgba(255, 133, 179, 0)');
+      ctx.fillStyle = horizonGrad;
+      ctx.fillRect(0, waterTop - 1, width, 2);
+
+      // Merkezdeki Pembe Zambağın Suya Düşen Dalgalı Pembe Yansıması
+      const centerX = width > 1024 ? width * 0.62 : width * 0.5;
+      waterRipples.forEach((r, idx) => {
+        const y = waterTop + r.yRatio * waterHeight;
+        const waveShift = Math.sin(time * 1.8 + r.phase + idx * 0.4) * (6 + r.yRatio * 14);
+        const rippleW = (110 + Math.sin(r.yRatio * Math.PI) * 140) * r.widthFactor;
+        const alpha = (1 - r.yRatio * 0.75) * (dreamMode ? 0.42 : 0.28);
+
+        const refGrad = ctx.createLinearGradient(centerX - rippleW, y, centerX + rippleW, y);
+        refGrad.addColorStop(0, 'rgba(232, 90, 148, 0)');
+        refGrad.addColorStop(0.35, `rgba(244, 114, 168, ${alpha})`);
+        refGrad.addColorStop(0.5, `rgba(255, 198, 224, ${alpha * 1.35})`);
+        refGrad.addColorStop(0.65, `rgba(244, 114, 168, ${alpha})`);
+        refGrad.addColorStop(1, 'rgba(232, 90, 148, 0)');
+
+        ctx.fillStyle = refGrad;
+        ctx.beginPath();
+        ctx.ellipse(centerX + waveShift + r.offsetX * 60, y, rippleW, 1.8 + r.yRatio * 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Su üzerinde yüzen pembe yaprak yansımaları
+      const floatingPetalsX = [width * 0.34, width * 0.42, width * 0.83];
+      floatingPetalsX.forEach((fx, i) => {
+        const fy = waterTop + waterHeight * (0.28 + i * 0.14);
+        const bob = Math.sin(time * 1.5 + i) * 3;
+        ctx.save();
+        ctx.translate(fx, fy + bob);
+        ctx.fillStyle = 'rgba(235, 102, 158, 0.52)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 22, 5.5, (i - 1) * 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        // Su halkası
+        ctx.strokeStyle = 'rgba(255, 185, 218, 0.28)';
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 34 + Math.sin(time * 2 + i) * 4, 4, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function animateCanvas() {
+      time += 0.016;
+      ctx.clearRect(0, 0, width, height);
+
+      // 1. Yıldızları çiz
+      stars.forEach((s) => {
+        const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(time * 2.2 + s.phase));
+        const alpha = dreamMode ? Math.min(1, twinkle * 1.35) : twinkle;
+        if (s.isFourPoint) {
+          drawFourPointStar(s.x, s.y, s.size * (dreamMode ? 5.2 : 4.2), alpha);
+        } else {
+          ctx.fillStyle = `rgba(255, 222, 238, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size * (dreamMode ? 1.25 : 1), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // 2. Su yüzeyini ve pembe zambak yansımalarını çiz
+      drawWaterSurfaceAndReflections();
+
+      // 3. Havada süzülen pembe yaprakları çiz
+      petals.forEach((p, index) => {
+        p.y += p.speedY * (dreamMode ? 1.35 : 1);
+        p.x += p.speedX + Math.sin(time + p.swayPhase) * 0.45;
+        p.rotation += p.rotSpeed;
+
+        if (p.y > height * 0.78 || p.x < -40 || p.x > width + 40) {
+          petals[index] = createPetal(false);
+        }
+        drawSinglePetal(p);
+      });
+
+      // 4. Tıklama patlama parçacıklarını (kalp & ışıltı) çiz
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const bp = burstParticles[i];
+        bp.x += bp.vx;
+        bp.y += bp.vy;
+        bp.vy += 0.03;
+        bp.life -= 0.016;
+
+        if (bp.life <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = bp.life;
+        if (bp.type === 'star') {
+          drawFourPointStar(bp.x, bp.y, bp.size, bp.life);
+        } else {
+          ctx.fillStyle = bp.color;
+          ctx.font = `${bp.size}px serif`;
+          ctx.fillText('♡', bp.x, bp.y);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    initSceneElements();
+    animateCanvas();
+
+    // =========================================================================
+    // 2. İNTERAKTİF EFEKTLER & BUTON AKSİYONLARI
+    // =========================================================================
+    function spawnBurst(x, y, count = 24) {
+      const colors = ['#ff85b3', '#ffc2da', '#ffffff', '#ff5c9d'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 1.5 + Math.random() * 4.2;
+        burstParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          size: 7 + Math.random() * 10,
+          life: 1,
+          type: Math.random() > 0.45 ? 'star' : 'heart',
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    // Sağ Üstteki Dört Köşeli Yıldız Butonu: Pembe Yaprak & Işıltı Yağmuru
+    function triggerPetalShower() {
+      for (let i = 0; i < 18; i++) {
+        const p = createPetal(false);
+        p.y = -Math.random() * 140;
+        p.speedY = 1.2 + Math.random() * 1.4;
+        petals.push(p);
+      }
+      if (petals.length > 42) {
+        petals.splice(0, petals.length - 32);
+      }
+      spawnBurst(width - 60, 45, 22);
+    }
+
+    // Sağ Üstteki Hilal Ay Butonu: Rüya Parıltısı Modu
+    function toggleDreamMode() {
+      dreamMode = !dreamMode;
+      document.body.classList.toggle('dream-mode', dreamMode);
+      spawnBurst(width - 110, 45, 18);
+    }
+
+    // '✦ iyi ki varsın' Ana Hero Butonu
+    function triggerLoveSurprise() {
+      const btn = document.getElementById('heroLoveBtn');
+      const rect = btn.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+      triggerPetalShower();
+
+      openRomanticModal(
+        '✦',
+        'İyi Ki Varsın, Pink Lily',
+        'Seninle her şey daha güzel, her gün daha anlamlı ve her an daha özel. Hayatımın en nadide çiçeği olduğun için teşekkür ederim...'
+      );
+    }
+
+    // Sol Alttaki Kristal Cam Kalp Etkileşimi
+    const crystalQuotes = [
+      '"Kalbim her atışında senin adını fısıldıyor..."',
+      '"Sen benim gece gökyüzümdeki en parlak yıldızsın..."',
+      '"Suyun üzerindeki bu kristal kalp gibi saf ve sana ait..."',
+      '"Seninle geçen her saniye ömrüme bedel..."'
+    ];
+    let crystalIdx = 0;
+
+    function interactCrystalHeart() {
+      const el = document.getElementById('crystalHeartBtn');
+      const toast = document.getElementById('crystalQuoteToast');
+      const rect = el.getBoundingClientRect();
+
+      el.classList.remove('beating');
+      void el.offsetWidth;
+      el.classList.add('beating');
+
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+
+      toast.textContent = crystalQuotes[crystalIdx % crystalQuotes.length];
+      crystalIdx++;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(-3px)';
+
+      clearTimeout(window._crystalToastTimer);
+      window._crystalToastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(0)';
+      }, 3600);
+    }
+
+    // Parıltılı Kelebek Dokunuşu
+    function flutterButterflyBurst() {
+      spawnBurst(width * 0.72, height * 0.25, 24);
+    }
+
+    // Sağ Alt Kurdeleli Karttaki Kalp Beğeni Butonu
+    let storyLiked = false;
+    let storyLikesCount = 0;
+    function toggleStoryHeart() {
+      storyLiked = !storyLiked;
+      storyLikesCount += storyLiked ? 1 : 0;
+      const svg = document.getElementById('storyHeartSvg');
+      const countEl = document.getElementById('storyHeartCount');
+      const btn = document.getElementById('storyHeartBtn');
+      const rect = btn.getBoundingClientRect();
+
+      if (storyLiked) {
+        svg.setAttribute('fill', '#ff85b3');
+        svg.classList.add('text-pink-300', 'scale-125');
+        spawnBurst(rect.left + rect.width / 2, rect.top, 16);
+      } else {
+        svg.setAttribute('fill', 'none');
+        svg.classList.remove('text-pink-300', 'scale-125');
+      }
+
+      if (storyLikesCount > 0) {
+        countEl.textContent = storyLikesCount;
+        countEl.classList.remove('hidden');
+      }
+    }
+
+    // Alt Bilgi Kartı (4 Sütunlu Cam Çerçeve) Modalları
+    const bottomCardContents = [
+      {
+        icon: '✦',
+        title: 'Sonsuz Sevgi',
+        body: 'Zaman geçse de, mevsimler değişse de sana olan sevgim her gün ilk günkü tazeliğiyle büyümeye devam edecek.'
+      },
+      {
+        icon: '❀',
+        title: 'Her Zaman Yanında',
+        body: 'Güneşli günlerde gülüşüne ortak olmak, yağmurlu gecelerde elini sımsıkı tutmak için her zaman yanındayım.'
+      },
+      {
+        icon: '♡',
+        title: 'İyi Ki Hayatımdasın',
+        body: 'Varlığınla dünyama anlam kattığın, en sıradan anları bile masalsı bir hatıraya dönüştürdüğün için iyi ki hayatımdasın.'
+      },
+      {
+        icon: '∞',
+        title: 'Daima Birlikte',
+        body: 'Aynı gökyüzünün altında, aynı hayallere yürüyerek; bugünden sonsuzluğa dek daima birlikte...'
+      }
+    ];
+
+    function openBottomCardModal(index) {
+      const item = bottomCardContents[index];
+      spawnBurst(width / 2, height * 0.85, 20);
+      openRomanticModal(item.icon, item.title, item.body);
+    }
+
+    // =========================================================================
+    // 3. SAYFA SEKMELERİ (NAVİGASYON) & MODAL YÖNETİMİ
+    // =========================================================================
+    function switchSection(sectionKey) {
+      // Tüm bölümleri gizle
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+
+      // Seçilen bölümü göster
+      const target = document.getElementById(`section-${sectionKey}`);
+      if (target) {
+        target.classList.remove('hidden');
+      }
+
+      // Aktif menü oval çerçevesini güncelle
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        if (btn.getAttribute('data-nav') === sectionKey) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openRomanticModal(icon, title, body) {
+      const modal = document.getElementById('romanticModal');
+      document.getElementById('modalIcon').textContent = icon;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('modalBody').classList.remove('hidden');
+      document.getElementById('modalCustomArea').classList.add('hidden');
+      document.getElementById('modalActionBtn').textContent = '♡ Kalbimde Sakla';
+      document.getElementById('modalActionBtn').onclick = closeRomanticModal;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRomanticModal() {
+      const modal = document.getElementById('romanticModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 4. MESAJIM, GALERİ VE SONSUZ SEVGİ SAYACI FONKSİYONLARI
+    // =========================================================================
+    let envelopeOpen = true;
+    function toggleEnvelope() {
+      envelopeOpen = !envelopeOpen;
+      const body = document.getElementById('letterBody');
+      if (envelopeOpen) {
+        body.style.maxHeight = '900px';
+        body.style.opacity = '1';
+        spawnBurst(width / 2, height * 0.45, 18);
+      } else {
+        body.style.maxHeight = '0px';
+        body.style.opacity = '0';
+        body.style.overflow = 'hidden';
+      }
+    }
+
+    function openEditLetterModal() {
+      const modal = document.getElementById('romanticModal');
+      document.getElementById('modalIcon').textContent = '✎';
+      document.getElementById('modalTitle').textContent = 'Mektubunu Özelleştir';
+      document.getElementById('modalBody').classList.add('hidden');
+
+      const customArea = document.getElementById('modalCustomArea');
+      customArea.classList.remove('hidden');
+      customArea.innerHTML = `
+        <div>
+          <label class="block text-sm italic text-pink-200 mb-1">Hitap:</label>
+          <input id="editGreetingInput" type="text" value="${document.getElementById('letterGreeting').textContent}"
+            class="w-full bg-[#160713] border border-pink-200/35 rounded-xl px-3.5 py-2 text-pink-50 italic focus:outline-none focus:border-pink-300" />
+        </div>
+        <div>
+          <label class="block text-sm italic text-pink-200 mb-1">Mesajın:</label>
+          <textarea id="editTextInput" rows="3"
+            class="w-full bg-[#160713] border border-pink-200/35 rounded-xl px-3.5 py-2 text-pink-50 italic focus:outline-none focus:border-pink-300">${document.getElementById('letterMainText').textContent.trim()}</textarea>
+        </div>
+        <div>
+          <label class="block text-sm italic text-pink-200 mb-1">İmza:</label>
+          <input id="editSignInput" type="text" value="${document.getElementById('letterSignature').textContent}"
+            class="w-full bg-[#160713] border border-pink-200/35 rounded-xl px-3.5 py-2 text-pink-50 italic focus:outline-none focus:border-pink-300" />
+        </div>
+      `;
+
+      const actionBtn = document.getElementById('modalActionBtn');
+      actionBtn.textContent = '✦ Mektubu Kaydet';
+      actionBtn.onclick = () => {
+        document.getElementById('letterGreeting').textContent = document.getElementById('editGreetingInput').value;
+        document.getElementById('letterMainText').textContent = document.getElementById('editTextInput').value;
+        document.getElementById('letterSignature').textContent = document.getElementById('editSignInput').value;
+        closeRomanticModal();
+        spawnBurst(width / 2, height / 2, 24);
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Galeri Kartı Büyütme & Fotoğraf Yükleme
+    const galleryItems = [
+      { title: 'Ay Işığında İlk Çiçek', desc: 'Seninle tanıştığım o büyülü gece, gökyüzündeki tüm yıldızlar senin için parlamaya başladı.' },
+      { title: 'Kristal Kalp Yansıması', desc: 'Su yüzeyinde parlayan sonsuz sadakat ve saf sevginin en duru hali.' },
+      { title: 'Işıltılı Kelebek Dokunuşu', desc: 'Kalbime konduğun o en narin, en unutulmaz anın hatırası.' }
+    ];
+
+    function openGalleryLightbox(idx) {
+      const item = galleryItems[idx];
+      if (!item) return;
+      openRomanticModal('❀', item.title, item.desc);
+    }
+
+    function handleGalleryUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const grid = document.getElementById('galleryGrid');
+        const newIdx = galleryItems.length;
+        galleryItems.push({
+          title: 'Özel Anımız ♡',
+          desc: 'Seninle ölümsüzleşen en güzel karelerden biri.'
+        });
+
+        const card = document.createElement('div');
+        card.className = 'romantic-glass romantic-glass-hover rounded-3xl overflow-hidden cursor-pointer group';
+        card.onclick = () => openGalleryLightbox(newIdx);
+        card.innerHTML = `
+          <div class="h-56 overflow-hidden relative">
+            <img src="${e.target.result}" alt="Özel Anımız" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <div class="p-5 text-center">
+            <h4 class="font-playfair italic text-xl text-pink-100">Özel Anımız ♡</h4>
+            <p class="italic text-base text-pink-200/75 mt-1">"Seninle ölümsüzleşen en güzel kare..."</p>
+          </div>
+        `;
+        grid.prepend(card);
+        spawnBurst(width / 2, height * 0.4, 24);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Sonsuz Sevgi Sayacı
+    const dateInput = document.getElementById('loveStartDate');
+    const defaultStart = new Date();
+    defaultStart.setFullYear(defaultStart.getFullYear() - 1);
+    dateInput.value = defaultStart.toISOString().split('T')[0];
+
+    function updateLoveTimer() {
+      const startVal = dateInput.value ? new Date(dateInput.value + 'T00:00:00') : defaultStart;
+      const now = new Date();
+      let diff = Math.max(0, now - startVal);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('timerDays').textContent = days;
+      document.getElementById('timerHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('timerMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('timerSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateLoveTimer, 1000);
+    updateLoveTimer();
+
+    // Dilek Yaprağı Bırakma
+    function releaseWishPetal() {
+      const input = document.getElementById('wishInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById('wishList');
+      const pill = document.createElement('span');
+      pill.className = 'px-4 py-1.5 rounded-full romantic-glass italic text-base text-pink-100 inline-flex items-center gap-2 animate-fade-in';
+      pill.innerHTML = `<span class="text-pink-300">✦</span> ${text.replace(/</g, '&lt;')}`;
+      list.prepend(pill);
+
+      input.value = '';
+      triggerPetalShower();
+    }
+
+    // =========================================================================
+    // 5. WEB AUDIO API İLE HARİCİ DOSYASIZ ROMANTİK MÜZİK KUTUSU MELODİSİ
+    // =========================================================================
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyInterval = null;
+    let noteIndex = 0;
+
+    // Yumuşak romantik arpej notaları (F maj7 -> C maj -> Dm7 -> Bb maj7)
+    const melodyNotes = [
+      349.23, 440.00, 523.25, 659.25, // Fmaj7
+      329.63, 392.00, 493.88, 587.33, // Em7
+      293.66, 349.23, 440.00, 523.25, // Dm7
+      233.08, 349.23, 440.00, 523.25  // Bbmaj7
+    ];
+
+    function playMusicBoxNote(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 1.85);
+    }
+
+    function toggleMusicBox() {
+      musicPlaying = !musicPlaying;
+      const offIcon = document.getElementById('musicIconOff');
+      const onIcon = document.getElementById('musicIconOn');
+
+      if (musicPlaying) {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        offIcon.classList.add('hidden');
+        onIcon.classList.remove('hidden');
+
+        playMusicBoxNote(melodyNotes[noteIndex % melodyNotes.length]);
+        noteIndex++;
+        melodyInterval = setInterval(() => {
+          playMusicBoxNote(melodyNotes[noteIndex % melodyNotes.length]);
+          noteIndex++;
+        }, 680);
+      } else {
+        offIcon.classList.remove('hidden');
+        onIcon.classList.add('hidden');
+        clearInterval(melodyInterval);
+      }
+    }
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
